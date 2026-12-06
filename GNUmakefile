@@ -1,5 +1,5 @@
 ####################################################
-### AGNoStep  -  Apps
+### AGNoStep  -  Agnostep Applications
 ### (c) 2026 - Patrick Cardona
 ### Author: Patrick Cardona
 ###
@@ -9,7 +9,7 @@
 ####################################################
 
 ####################################################
-### Epeira 
+### Epeira
 ### A GNUstep Web Browser
 ####################################################
 
@@ -22,7 +22,7 @@ include $(GNUSTEP_MAKEFILES)/common.make
 #
 # Application
 #
-VERSION = 0.1
+VERSION = 0.2
 PACKAGE_NAME = Epeira
 APP_NAME = Epeira
 Epeira_APPLICATION_ICON = Epeira.tiff
@@ -31,7 +31,6 @@ Epeira_APPLICATION_ICON = Epeira.tiff
 # Resource files
 #
 Epeira_RESOURCE_FILES = \
-Resources/Info-gnustep.plist \
 Resources/Epeira.tiff \
 Resources/Search.tiff \
 Resources/FileIcon_url.tiff \

@@ -1,6 +1,6 @@
 /* 
 ####################################################
-### A G N o S t e p  -  Apps 
+### A G N o S t e p  -  Applications 
 ### (c) 2026 - Patrick Cardona
 ### Author: Patrick Cardona
 ###
@@ -144,9 +144,6 @@ return self;
 
 - (IBAction) open:  (id)sender
 {
-  // Filter: we want only .url files to open
-  //NSArray *fileType;
-  //fileType = [NSArray arrayWithObjects: @"url", nil];
   // Open Panel
   NSOpenPanel *openPanel;
   openPanel = [[[NSOpenPanel alloc] init] autorelease];
@@ -311,14 +308,14 @@ return self;
   url = [pb stringForType: NSStringPboardType];
   if (url == nil)
     {
-      *err = @"No URL supplied on pasteboard";
-      return;
+      if (err != NULL) {
+      	*err = @"No URL supplied on pasteboard";
+      	return;
+      	}
     }
 
   [self openWithUrl: url];
 }
-
-
 
 - (NSString *) getUrlFromFile: (NSString *) pathFile 
 {
@@ -440,40 +437,30 @@ return self;
 	[self keySim: @"D"];
 }
 
+- (BOOL)application:(NSApplication *)app openFile:(NSString *)fileName
+{
+    NSString *extension = [[fileName pathExtension] lowercaseString];
 
+    if ([extension isEqualToString:@"htm"] ||
+        [extension isEqualToString:@"html"] ||
+        [extension isEqualToString:@"url"]) {
+        [self openWithPath:fileName];
+        return YES;
+    }
+
+    return NO;
+}
+
+- (BOOL)application:(NSApplication *)app openURL:(NSURL *)url
+{
+    [self openWithUrl:[url absoluteString]];
+    return YES;
+}
 
 - (void) applicationDidFinishLaunching: (NSNotification *) aNotification
 {
-  
-  NSArray *arguments = [[NSProcessInfo processInfo] arguments];
-  
-  /* Check if there are any arguments passed: */
-    if ([arguments count] > 1) { // if (1) begins
-    	
-        // Is the argument a key word, an URL or a favorite i.e. shortcut *.url?
-      	 NSString *lastArgument = [arguments lastObject];
-      	 if ([lastArgument hasSuffix: @".url"] || [lastArgument hasSuffix: @".html"]) { 
-      	 	// if (2) begins
-      	    	NSLog(@"We handle a favorite case: Internet Shortcut");
-      	       	NSString *filePath = [arguments lastObject];
-        		[self openWithPath: filePath];
-      	 }
-		else{
-      	 		if ([lastArgument hasPrefix: @"http"]) { 
-      	 			// if (3) begins
-      	 			NSLog(@"We handle an URL");
-      	 			NSString *url = [arguments lastObject];
-      	 			[self openWithUrl: url];
-      	 		}
-				else{
-      	 				NSLog(@"We handle a Key Word  search");
-        				NSString *mot = [arguments lastObject]; 
-        				// The last argument is the motif
-        				[motif setStringValue: mot];
-                   		[self searchMotif: nil];
-      	 		} // closes if (3)
-        } // closes if (2)
-	} // closes if(1)
+  // We must declare the delegate as the service provider
+  [NSApp setServicesProvider: self];
 }
 
 - (void)applicationWillTerminate: (NSNotification *) notification

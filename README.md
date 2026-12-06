@@ -83,7 +83,9 @@ sudo -E make install
 openapp Epeira
 ```
 
-Or run it from the `Applications` folder.
+Or run it from the `Applications` folder. Then, use menu `Favorites/Open...`
+
+Or from the Workspace, select an Internet Shortcut  and with Right-Clic, use `Open with...` menu, the select Epeira...
 
 ## Using the Service
 
